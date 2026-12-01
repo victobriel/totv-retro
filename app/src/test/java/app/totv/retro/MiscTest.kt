@@ -84,3 +84,15 @@ class MiscTest {
         assertEquals(-1f, PadMapper.dpadAxis(0.9f, -1f), 0f)
     }
 }
+
+class ContractGateTest {
+    @Test fun absentIsContractOne() = assertTrue(app.totv.retro.play.ContractGate.accepts(null))
+    @Test fun equalAccepted() { assertTrue(app.totv.retro.play.ContractGate.accepts(1)); assertTrue(app.totv.retro.play.ContractGate.accepts("1")) }
+    @Test fun higherRefused() { assertFalse(app.totv.retro.play.ContractGate.accepts(2)); assertFalse(app.totv.retro.play.ContractGate.accepts(2L)); assertFalse(app.totv.retro.play.ContractGate.accepts("99")) }
+    @Test fun invalidRefused() { assertFalse(app.totv.retro.play.ContractGate.accepts(0)); assertFalse(app.totv.retro.play.ContractGate.accepts(-1)); assertFalse(app.totv.retro.play.ContractGate.accepts("x")); assertFalse(app.totv.retro.play.ContractGate.accepts(1.5)) }
+    @Test fun futureAppAcceptsOlder() { assertTrue(app.totv.retro.play.ContractGate.accepts(1, supported = 3)); assertTrue(app.totv.retro.play.ContractGate.accepts(3, supported = 3)) }
+    @Test fun manifestMatchesConstant() {
+        val m = java.io.File("src/main/AndroidManifest.xml").readText()
+        assertTrue(m.contains("""android:name="app.totv.plugin.contract" android:value="${app.totv.retro.play.PLUGIN_CONTRACT}""""))
+    }
+}

@@ -18,6 +18,7 @@ object Tx {
 
     const val errTitle = "Não foi possível abrir o jogo"
     const val errBadIntent = "Pedido de jogo inválido. Abra o jogo pelo app Totv."
+    const val errContract = "Este Totv Retro é de uma versão incompatível com o app Totv. Atualize o Totv Retro."
     const val errNoCore = "Este aparelho não tem um emulador para a plataforma"
     const val errNetwork = "Falha de rede ao falar com o servidor."
     const val errAuth = "Sessão expirada. Abra o jogo de novo pelo app Totv."

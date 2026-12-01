@@ -133,6 +133,9 @@ class PlayActivity : AppCompatActivity(), MenuHost {
             }
         })
 
+        if (intent.action == ACTION_PLAY && !ContractGate.accepts(intent.extras?.get(EXTRA_CONTRACT))) {
+            fail(Tx.errContract); return
+        }
         val r = PlayRequest.from(intent)
         if (r == null) { fail(Tx.errBadIntent); return }
         req = r
