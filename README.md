@@ -56,6 +56,23 @@ se mudou.
   "Trocar disco".
 - **Rebobinar** guarda estados serializados (limite de 32 MB); estados do PS1 são grandes demais, então fica desligado.
 
+## Assinatura e plugin do Totv
+
+O Totv guarda o SHA-256 do certificado de assinatura do Totv Retro (setting `plugin.totv-retro.signature`, 64 caracteres
+hex) e só abre jogos se o APK instalado na TV tiver esse mesmo certificado. O admin do Totv pode copiar o valor
+gerado por este comando e colá-lo na setting:
+
+```bash
+tools/cert-fingerprint.sh app/build/outputs/apk/release/app-release.apk        # a partir do APK (apksigner)
+KEYSTORE=~/.config/totv/totv-release.jks KEY_ALIAS=<alias> tools/cert-fingerprint.sh   # a partir do keystore (keytool)
+```
+
+O script imprime só o fingerprint; no modo keystore exporte `KEYSTORE_PASSWORD` (ou digite quando o `keytool` pedir).
+O valor depende da chave usada: um APK assinado com a chave de debug dá outro fingerprint. O contrato de plugin é
+declarado no manifesto (`app.totv.plugin.contract` = 1, `app.totv.plugin.capabilities` = `games.tv`) e a constante
+`PLUGIN_CONTRACT` em `PlayRequest.kt` precisa acompanhá-lo. A intent `PLAY` aceita o extra `contract` (Int; ausente = 1);
+um valor maior que o conhecido, ou inválido, não abre o jogo: a tela mostra o erro e o resultado é `RESULT_CANCELED`.
+
 ## Compilar
 
 Requisitos: JDK 17, Android SDK (plataforma 35), acesso à internet.

@@ -4,6 +4,28 @@ import android.content.Intent
 
 const val ACTION_PLAY = "app.totv.retro.action.PLAY"
 const val EXTRA_PLAYED_MS = "playedMs"
+const val EXTRA_CONTRACT = "contract"
+
+/** Plugin contract version this app implements (docs/plugins.md of Totv, section 7). Keep in sync with the manifest meta-data. */
+const val PLUGIN_CONTRACT = 1
+
+/** Decides what to do with the `contract` extra: absent = 1 (old Totv); higher than [PLUGIN_CONTRACT] or invalid = refuse. */
+object ContractGate {
+    /** Parses the raw extra (Int, Long or numeric String); null = absent. Returns 0 for a present but unusable value. */
+    fun parse(raw: Any?): Int? = when (raw) {
+        null -> null
+        is Int -> raw
+        is Long -> raw.takeIf { it in 0..Int.MAX_VALUE }?.toInt() ?: 0
+        is String -> raw.trim().toIntOrNull() ?: 0
+        else -> 0
+    }
+
+    /** True when the request may be opened by this app. */
+    fun accepts(raw: Any?, supported: Int = PLUGIN_CONTRACT): Boolean {
+        val v = parse(raw) ?: return true
+        return v in 1..supported
+    }
+}
 
 /** The extras of `app.totv.retro.action.PLAY` (see docs/games-api.md of the Totv server). */
 data class PlayRequest(

@@ -18,6 +18,10 @@
         android:theme="@style/Theme.TotvRetro"
         android:usesCleartextTraffic="true">
 
+        <!-- Totv plugin contract (Totv docs/plugins.md 3.1): int version + comma-separated capabilities. Keep in sync with PLUGIN_CONTRACT. -->
+        <meta-data android:name="app.totv.plugin.contract" android:value="1" />
+        <meta-data android:name="app.totv.plugin.capabilities" android:value="games.tv" />
+
         <!-- Launcher: only explains how to open a game (games start from the Totv app). -->
         <activity
             android:name=".InfoActivity"
